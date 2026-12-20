@@ -6,13 +6,21 @@ I'm not an AI expert. I'm learning AI development by building a project and unde
 
 ## Day 1 – Getting started
 
-I wanted to build my own personal AI assistant that could run locally on my computer instead of depending entirely on online AI services.
+My main reason for starting CHETTAN was to learn how to build an AI assistant. I didn't want to only learn the concepts or use an existing assistant. I wanted to build one myself and understand how its different parts work.
 
 I decided to call it CHETTAN – Cognitive Helper for Everyday Tasks, Thinking, Automation and Navigation.
 
-My initial idea was simple: build an assistant that could chat with me, remember useful information and eventually help me with everyday tasks.
+At first, the goal was simply to get an assistant running and make it respond to my messages. As I learned more, I started exploring memory, information retrieval and how an assistant could become useful across the different projects I work on.
 
-I didn't know exactly how all the pieces would fit together, so I started learning and experimenting.
+## A clearer direction – From assistant to personal companion
+
+As the project developed, I started thinking beyond a chatbot.
+
+I want CHETTAN to become a personal companion that understands useful context about me and my work. It should eventually be able to remember project information, understand documents, help with coding and troubleshooting, organise tasks and carry out actions when I approve them.
+
+Voice interaction is also part of the longer-term idea.
+
+These are goals, not completed features. I need to build them one at a time, test whether they work properly and learn from the results.
 
 ## Getting a local AI model running
 
@@ -85,6 +93,7 @@ I need to understand how reliable its responses are, whether it remembers the ri
 - Understand and evaluate RAG properly.
 - Test how well different local models perform.
 - Explore voice interaction.
+- Gradually explore project-document understanding, coding help and task execution.
 - Eventually experiment with running CHETTAN on a Raspberry Pi.
 
 ---
