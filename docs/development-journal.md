@@ -76,6 +76,48 @@ I also experimented with storing and retrieving these embeddings.
 
 This was my introduction to semantic search and the idea behind RAG.
 
+## 20 December 2026 – Clarifying the product vision
+
+Today, I took a step back and clarified why I started this project.
+
+My main reason for building CHETTAN is to learn how to make an AI assistant by building one myself. Later, I want to use what I learn to create something that can support the different projects I work on.
+
+I also clarified the bigger direction: I want CHETTAN to become a personal AI companion, not just a chatbot.
+
+In the future, I would like it to:
+- Remember useful personal information and details I choose to share.
+- Understand my project documents, decisions and progress.
+- Help with research, coding and troubleshooting.
+- Help organise tasks and eventually carry out actions with my permission.
+- Support natural voice conversations.
+
+These are long-term ideas. They are not all available in the current version, and I need to build and test them gradually.
+
+### Documentation updated
+
+I updated three project documents to reflect this clearer direction:
+- **README.md:** Explained my original motivation and added the long-term personal companion vision.
+- **Product Decisions:** Recorded the decision to guide CHETTAN towards becoming a personal AI companion, while keeping the scope gradual.
+- **Development Journal:** Added the clarified motivation and product direction.
+
+I left the detailed build guide unchanged for now.
+
+### What I learned today
+
+I also discussed the difference between an AI assistant and an AI agent.
+
+A simple way to understand it is:
+- An **AI assistant** mainly responds to questions and helps with tasks.
+- An **AI agent** can work towards a goal by choosing steps and using tools to take actions.
+
+CHETTAN is currently being built as an AI assistant. Agent-like capabilities may come later, once there is a working foundation.
+
+### Decision for the next stage
+
+I considered sharing the project on LinkedIn, but decided to wait until I have a simple working MVP. I would rather show something real than announce the project before it is ready.
+
+**Today's progress was mainly about clarifying the product direction and updating the documentation. No new software feature was implemented today.**
+
 ## Where I am now
 
 CHETTAN has gradually evolved from a basic local chatbot into a project exploring conversation history, persistent memory and information retrieval.
