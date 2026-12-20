@@ -4,6 +4,26 @@ I use this file to record important choices I make while building CHETTAN.
 
 I won't record every small coding choice. I'll add an entry when a decision affects the user experience, privacy, reliability, cost, performance or project direction.
 
+## Product direction
+
+### Decision 004 – Build towards a personal AI companion
+
+**What I chose:** Shape CHETTAN's long-term direction around being a personal AI companion, rather than only a chatbot.
+
+**Why:** My original goal was to learn how to build an AI assistant. As I learned more, I wanted to make that assistant useful across my personal life and the projects I work on. I want it to understand relevant context, help me think and eventually carry out tasks with my permission.
+
+**What this could include:**
+- Personal conversations and user-controlled memory.
+- Understanding project documents, decisions and progress.
+- Research and knowledge retrieval.
+- Coding help and troubleshooting.
+- Task organisation and approved actions.
+- Voice interaction.
+
+**Trade-off:** This is a broad vision. Trying to build everything at once would make the project difficult to develop and evaluate. I'll start with small capabilities, test them and expand based on what I learn.
+
+**Status:** Long-term direction only. These capabilities are not all implemented or validated.
+
 ## Decision log
 
 ### Decision 001 – Keep the first version local
