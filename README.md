@@ -1,78 +1,55 @@
 # CHETTAN AI
 
-### Cognitive Helper for Everyday Tasks, Thinking, Automation and Navigation
+**CHETTAN** stands for **Cognitive Helper for Everyday Tasks, Thinking, Automation and Navigation**.
 
-**A privacy-focused, locally running personal AI assistant.**
+A personal AI assistant I'm building to learn how local AI systems work — starting with a simple chatbot and gradually exploring memory, semantic search and RAG.
 
-## 1. Overview
+## Why I started
 
-CHETTAN is a personal AI assistant designed to provide conversational assistance while keeping its core AI processing and personal memory locally on the user's machine.
+I wanted to understand how an AI assistant could run on my own computer and remember useful information between conversations.
 
-The project explores how lightweight Large Language Models (LLMs), persistent memory and intelligent information classification can be combined to create a useful personal AI assistant.
+This began as a learning project. The problem and target users are still hypotheses; I have not yet validated them through user interviews.
 
-## 2. Problem Statement
+## What I'm exploring
 
-Most commonly used AI assistants depend on cloud-based services.
+- Running a language model locally using Ollama.
+- Connecting the model to a Python application.
+- Saving conversation history and approved memories.
+- Using embeddings and ChromaDB to search by meaning.
+- Retrieving relevant information to give the model more context.
 
-This creates questions around:
-- Personal data privacy.
-- Dependence on internet connectivity.
-- Control over stored conversation history.
-- Long-term personalised assistance.
+## Technology
 
-CHETTAN explores a local-first alternative.
-
-## 3. Product Vision
-
-Build a privacy-focused AI companion that understands conversations, remembers useful information with user consent and gradually becomes a capable everyday assistant.
-
-## 4. Technology Stack
-
-| Component | Technology |
+| Part | Technology |
 |---|---|
-| Programming Language | Python |
-| LLM Runtime | Ollama |
-| Language Model | Qwen 2.5 3B |
-| Database | SQLite |
-| AI Approach | Local LLM inference |
+| Application | Python |
+| Local model runtime | Ollama |
+| Chat model | Qwen 2.5 (model tag in current code: `qwen2.5:1.5b`) |
+| Embedding model | `nomic-embed-text` |
+| Structured storage | SQLite |
+| Vector search | ChromaDB |
 
-## 5. Implemented Capabilities
+## Current status
 
-- Local LLM integration.
-- Conversational interaction.
-- Conversation history persistence.
-- Personal memory storage and retrieval.
+This is an experimental prototype. The repository contains code for local chat, conversation storage, memory classification, user approval and semantic retrieval. These workflows still need end-to-end testing and fixes before I describe them as reliable features.
 
-## 6. Work in Progress
+The document knowledge collection used by the RAG flow also needs a verified setup and ingestion process.
 
-- Smart memory classification.
-- Personal and project memory management.
-- User approval before saving selected memories.
+## Project notes
 
-## 7. Future Roadmap
+- [Build Guide](docs/BUILD-GUIDE.md) — how the project is put together and how I currently understand it.
+- [Development Journal](docs/development-journal.md) — what I tried, learned, broke and improved.
+- [Product Decisions](docs/product-decisions.md) — why I chose an approach and what trade-offs I considered.
 
-- Voice interaction.
-- Malayalam language support.
-- Raspberry Pi deployment.
-- Improved memory retrieval and personalisation.
+## What I plan to learn next
 
-## 8. Product Management Perspective
+1. Understand the LLM request and response flow.
+2. Verify memory classification and user approval.
+3. Test semantic memory retrieval.
+4. Understand and test the complete RAG pipeline.
+5. Measure quality, reliability and response time.
+6. Improve the product based on what I learn and feedback from other people.
 
-This project is also an exploration of AI Product Management, including:
+## Important note
 
-- Problem discovery and product vision.
-- Product requirements and user stories.
-- AI architecture and technical trade-offs.
-- Privacy and responsible memory management.
-- AI experimentation and evaluation.
-- Product prioritisation and roadmap development.
-
-## 9. Project Status
-
-Personal AI prototype under active development.
-
-Implementation claims and performance measurements will be updated as features are verified.
-
-## 10. Disclaimer
-
-This is an experimental personal project and is not intended to replace professional AI assistants or guarantee complete privacy or security.
+This is a personal learning prototype, not a production-ready assistant. Local processing does not by itself guarantee complete privacy or security. Features and performance will only be marked as working after I have tested them.
