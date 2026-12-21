@@ -118,6 +118,54 @@ I considered sharing the project on LinkedIn, but decided to wait until I have a
 
 **Today's progress was mainly about clarifying the product direction and updating the documentation. No new software feature was implemented today.**
 
+## 21–22 December 2026 – Testing and cleaning up memory
+
+Today, I focused on checking whether CHETTAN was remembering and finding the right information.
+
+I tested how it retrieves personal memories and project memories. During the checks, I found that some information had been saved under the wrong category and some entries had been saved more than once.
+
+### What we achieved
+
+- Corrected **3 memories** that had been placed in the wrong category.
+- Removed **4 duplicate memory entries**.
+- Created a backup of the SQLite memory database before making changes.
+- Synced the corrected memory records with ChromaDB.
+- Checked the stored records and search index after the cleanup.
+
+After the cleanup, the database contained:
+- **19 personal memories**
+- **14 project memories**
+- **33 memory entries indexed in ChromaDB**
+
+These counts confirm the records present after the cleanup. They do not, by themselves, prove that every future memory search will return the right result.
+
+### Improving how questions are routed
+
+I also worked on the logic that decides which type of memory CHETTAN should search when I ask a question.
+
+For example, a question about CHETTAN's development should look for project memories, while a question about my personal preferences should look for personal memories.
+
+I updated the question-routing code, but testing showed that programming, learning and CHETTAN-related questions were still being sent to all memory categories instead of the intended category.
+
+So this part is **not fixed yet**. The next step is to improve the rules that recognise project-related and personal questions, then test them again with different examples.
+
+### What I learned
+
+- Saving a memory in the wrong category can make it harder for the assistant to find the right information later.
+- Duplicate memories can make search results less useful.
+- SQLite stores the original memory records, while ChromaDB helps find records that are similar in meaning.
+- When information changes in SQLite, the ChromaDB search index also needs to be kept in sync.
+- A feature is not finished just because the code has been changed. It needs to pass tests.
+
+### What I want to do next
+
+- Fix question routing so project questions search project memories and personal questions search personal memories.
+- Test the routing with a small set of sample questions.
+- Check whether retrieved memories are actually relevant to each question.
+- Keep improving memory reliability before adding more features.
+
+**Today's focus was improving the quality of CHETTAN's memory. We cleaned up incorrect and duplicate records, verified the updated memory counts, and identified a remaining issue in question routing.**
+
 ## Where I am now
 
 CHETTAN has gradually evolved from a basic local chatbot into a project exploring conversation history, persistent memory and information retrieval.
