@@ -166,6 +166,61 @@ So this part is **not fixed yet**. The next step is to improve the rules that re
 
 **Today's focus was improving the quality of CHETTAN's memory. We cleaned up incorrect and duplicate records, verified the updated memory counts, and identified a remaining issue in question routing.**
 
+## 23 December 2026 – Improving memory and document search
+
+Today, I continued working on an important part of CHETTAN: making sure it searches for useful information and does not bring unrelated information into an answer.
+
+### Improving memory search
+
+I worked on the rules that decide when CHETTAN should search its saved memories.
+
+- Added a check to avoid searching long-term memory when a general question does not need it.
+- Adjusted the similarity threshold used to decide whether a saved memory is relevant.
+- Improved the routing of project-related questions so they are more likely to search project memories instead of searching every category.
+
+The updated project-question router passed **7 out of 7 unit tests** and **4 live question checks**. Earlier routing checks also passed 6 test cases.
+
+### Improving document search (RAG)
+
+I also worked on how CHETTAN searches information from PDF documents.
+
+RAG is a method where the assistant first looks for relevant information in documents and then uses that information to help prepare an answer.
+
+The changes included:
+- Filtering out document sections that are too far from the question in meaning.
+- Asking the model to base its answer on the information retrieved from the document.
+- Showing the similarity distance so I can inspect why a document section was selected.
+- Adding a second relevance check using the local Qwen model to judge whether a retrieved section is actually useful for the question.
+
+I also added a check to decide whether a question needs a PDF search in the first place.
+
+### What the tests showed
+
+The relevance checks produced mixed results:
+- A question about RAG passed **3 out of 3** checks.
+- A question about how CHETTAN was built passed **2 out of 3**.
+- A question about its memory system passed **1 out of 3**.
+
+This showed that the relevance-checking approach is promising, but it is not reliable enough yet. Some answers were still unsupported or repetitive.
+
+The Python syntax checks passed after the code changes. This confirms that the files could be parsed, but it does not prove that every feature works correctly in normal use.
+
+### What I learned
+
+- A search result can look similar to a question but still not contain the information needed to answer it.
+- A similarity score is useful, but it should not be the only way to decide whether a document section is relevant.
+- Asking the AI model to check retrieved information can add another quality check, but that check can also make mistakes.
+- Tests help reveal where a feature works and where it still needs improvement.
+
+### What I want to do next
+
+- Improve the relevance checks for questions about CHETTAN's memory system.
+- Reduce answers that repeat information or make claims not supported by retrieved content.
+- Test memory and PDF retrieval with more varied questions.
+- Keep checking the complete question-to-answer flow, not just whether the code runs.
+
+**Today's focus was improving how CHETTAN chooses information from memory and PDFs. Some tests improved, but the results also showed that retrieval quality and answer grounding still need more work.**
+
 ## Where I am now
 
 CHETTAN has gradually evolved from a basic local chatbot into a project exploring conversation history, persistent memory and information retrieval.
