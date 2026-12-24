@@ -219,7 +219,65 @@ The Python syntax checks passed after the code changes. This confirms that the f
 - Test memory and PDF retrieval with more varied questions.
 - Keep checking the complete question-to-answer flow, not just whether the code runs.
 
-**Today's focus was improving how CHETTAN chooses information from memory and PDFs. Some tests improved, but the results also showed that retrieval quality and answer grounding still need more work.**
+**Today's focus was improving how CHETAN chooses information from memory and PDFs. Some tests improved, but the results also showed that retrieval quality and answer grounding still need more work.**
+
+## 24 December 2026 – Adding project-specific routing and testing feature awareness
+
+Today, I worked on making CHETTAN recognise what kind of information a question is asking for, instead of sending every question through the same search process.
+
+### Adding a route for architecture questions
+
+I added a separate route for questions about CHETTAN's technical architecture.
+
+For example, when I ask how CHETTAN is structured, it can use the dedicated `project_architecture.md` document rather than searching PDF files or project memories unnecessarily.
+
+The new architecture route passed a Python syntax check and **6 routing tests**.
+
+### Testing what CHETTAN knows about its features
+
+I also tested whether CHETTAN could correctly answer questions about its own capabilities and planned features.
+
+The checks covered:
+- Whether the video-processing database was available.
+- Whether long-term memory storage was available.
+- Whether the embedding model was available.
+- Whether video-related interaction worked.
+- Whether general questions about the video database were handled correctly.
+- Whether voice support was available.
+
+Most of the initial checks passed, but the voice-support test exposed a problem: CHETTAN answered as if voice support was available, even though it is still planned and not implemented.
+
+### Fixing feature-status answers
+
+I investigated how CHETTAN was reading project information and identifying feature status.
+
+I corrected issues involving the document path and how the status information was interpreted. After that, checks correctly identified:
+- Voice interaction as **planned / not available yet**.
+- A video capability as **not documented**, rather than claiming that it existed.
+
+The PDF retrieval, embedding-model and Raspberry Pi planned-feature checks also passed during the follow-up testing.
+
+### Issue still open
+
+A later test about the video-processing database exposed another problem. CHETTAN did not consistently match the question to the correct feature information.
+
+This means its feature-matching and routing logic still needs improvement. I have not marked this issue as fixed.
+
+### What I learned
+
+- Different questions may need different information sources. A question about architecture should not always trigger a PDF or memory search.
+- An AI assistant must distinguish between a feature that is available, one that is planned and one that has not been documented.
+- A confident answer is not necessarily a correct answer. The voice test showed why feature claims need to be checked against project records.
+- Passing a few tests does not mean the whole feature is reliable. Each new test can reveal another gap.
+
+### What I want to do next
+
+- Fix the feature-matching issue found in the video-processing database test.
+- Add more tests for available, planned and undocumented features.
+- Make sure CHETTAN does not claim that a planned feature is already working.
+- Continue testing the full question-routing process.
+
+**Today's focus was helping CHETTAN choose the right project information and describe its capabilities accurately. The architecture route passed its tests, but feature matching still has an issue to fix.**
 
 ## Where I am now
 
