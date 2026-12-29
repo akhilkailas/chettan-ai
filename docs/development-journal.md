@@ -279,6 +279,55 @@ This means its feature-matching and routing logic still needs improvement. I hav
 
 **Today's focus was helping CHETTAN choose the right project information and describe its capabilities accurately. The architecture route passed its tests, but feature matching still has an issue to fix.**
 
+## 29 December 2026 – Investigating architecture-question routing
+
+Today, I continued testing whether CHETTAN can find the correct information when asked about its own architecture and features.
+
+### Updating the architecture reference
+
+I replaced the contents of `project_architecture.md` so that CHETTAN has a clearer reference for questions about how the project is built.
+
+### What the validation tests showed
+
+The architecture checks produced mixed results:
+
+- **2 checks passed.**
+- **2 checks failed.**
+- The empty-PDF fallback behaved as expected.
+- The voice-support check correctly identified voice as planned, not currently available.
+
+Two problems stood out:
+
+- A question about `chettan_memory` was routed to project-memory search instead of the architecture information.
+- When asked to verify information from a PDF, CHETTAN gave an explanation involving SQLite that was not supported by the retrieved document.
+
+These failures show that CHETTAN can still choose the wrong information source or add details that the source does not support.
+
+### Investigating the routing logic
+
+I reviewed the question-routing function in `main.py` (which is currently around 1,055 lines).
+
+I identified a possible routing-only change: expand the architecture-related keywords and give the architecture route priority over project-memory routing for relevant questions.
+
+This was only investigated and proposed today. **The code change has not yet been made, and it has not been tested.**
+
+### What I learned
+
+- A document can contain the right information, but CHETTAN still needs to select that document for the right question.
+- A response must be supported by the retrieved source; the model should not fill gaps with assumptions.
+- A passing fallback or feature-status check does not mean the complete routing process is reliable.
+- It is important to separate a proposed fix from a change that has actually been implemented and tested.
+
+### What I want to do next
+
+- Update the routing rules so architecture questions are not incorrectly sent to project-memory search.
+- Test the routing change with questions such as `chettan_memory`.
+- Fix the unsupported SQLite explanation in PDF-based answers.
+- Repeat the architecture validation checks and record the results.
+- Continue checking that planned features, such as voice support, are never described as already available.
+
+**Today's focus was investigating architecture routing and answer accuracy. The architecture reference was updated, but validation exposed routing and source-grounding problems. The proposed code fix is still pending.**
+
 ## Where I am now
 
 CHETTAN has gradually evolved from a basic local chatbot into a project exploring conversation history, persistent memory and information retrieval.
